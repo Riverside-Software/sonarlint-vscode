@@ -46,6 +46,7 @@ export namespace Commands {
 
   export const CONNECT_TO_SONARQUBE = 'SonarLint.ABL.ConnectToSonarQube';
   export const CONNECT_TO_SONARCLOUD = 'SonarLint.ABL.ConnectToSonarCloud';
+  export const CONNECT_UNRESOLVED_BINDING = 'SonarLint.ABL.ConnectUnresolvedBinding';
   export const EDIT_SONARQUBE_CONNECTION = 'SonarLint.ABL.EditSonarQubeConnection';
   export const EDIT_SONARCLOUD_CONNECTION = 'SonarLint.ABL.EditSonarCloudConnection';
   export const SHARE_CONNECTED_MODE_CONFIG = 'SonarLint.ABL.ShareConnectedModeConfiguration';

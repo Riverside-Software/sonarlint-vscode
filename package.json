@@ -2,7 +2,7 @@
   "name": "sonarlint-abl",
   "displayName": "CABL",
   "description": "Advanced linter to detect & fix coding issues locally in ABL. Use with SonarQube Server for optimal team performance.",
-  "version": "6.3.99001",
+  "version": "6.4.0",
   "icon": "images/sonarlint_wave_128px.png",
   "publisher": "RiversideSoftware",
   "homepage": "https://riverside-software.fr/",
@@ -1254,7 +1254,6 @@
     "bracketSpacing": true
   },
   "overrides": {
-    "ip-address": "^10.3.1",
-    "node-forge": "^1.4.1"
+    "ip-address": "^10.3.1"
   }
 }
