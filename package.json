@@ -2,7 +2,7 @@
   "name": "sonarlint-abl",
   "displayName": "CABL",
   "description": "Advanced linter to detect & fix coding issues locally in ABL. Use with SonarQube Server for optimal team performance.",
-  "version": "6.3.99001",
+  "version": "6.4.0",
   "icon": "images/sonarlint_wave_128px.png",
   "publisher": "RiversideSoftware",
   "homepage": "https://riverside-software.fr/",
@@ -25,14 +25,6 @@
     "AI"
   ],
   "keywords": [
-    "AI",
-    "Education",
-    "Vulnerability",
-    "Security",
-    "SonarQube",
-    "Static Code Analysis",
-    "Code Quality",
-    "language-model-tools",
     "ABL"
   ],
   "activationEvents": [
@@ -462,6 +454,12 @@
         "icon": "$(plus)"
       },
       {
+        "command": "SonarLint.ABL.ConnectUnresolvedBinding",
+        "title": "Create Missing Connection...",
+        "category": "CABL",
+        "icon": "$(plug)"
+      },
+      {
         "command": "SonarLint.ABL.EditSonarQubeConnection",
         "title": "Edit SonarQube Server Connection",
         "category": "CABL",
@@ -631,7 +629,7 @@
           "icon": "images/sonarlint.svg",
           "id": "sonarqube-abl",
           "title": "CABL",
-          "when": "sonarqube.someFoldersUseConnectedMode"
+          "when": "sonarqube-abl.someFoldersUseConnectedMode"
         }
       ]
     },
@@ -708,6 +706,12 @@
       }
     ],
     "menus": {
+      "commandPalette": [
+        {
+          "command": "SonarLint.ABL.ConnectUnresolvedBinding",
+          "when": "false"
+        }
+      ],
       "editor/title": [
         {
           "command": "SonarLint.ABL.AnalyseOpenFile",
@@ -863,7 +867,12 @@
         },
         {
           "command": "SonarLint.ABL.ConnectToSonarQube",
-          "when": "view == sonarlint-abl.ConnectedMode && viewItem =~ /^unresolvedBinding(Server|Unknown)$/",
+          "when": "view == sonarlint-abl.ConnectedMode && viewItem == unresolvedBindingServer",
+          "group": "inline"
+        },
+        {
+          "command": "SonarLint.ABL.ConnectUnresolvedBinding",
+          "when": "view == sonarlint-abl.ConnectedMode && viewItem == unresolvedBindingUnknown",
           "group": "inline"
         },
         {
@@ -1254,7 +1263,6 @@
     "bracketSpacing": true
   },
   "overrides": {
-    "ip-address": "^10.3.1",
-    "node-forge": "^1.4.1"
+    "ip-address": "^10.3.1"
   }
 }

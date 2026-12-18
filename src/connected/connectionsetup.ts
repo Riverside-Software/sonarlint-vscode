@@ -97,6 +97,13 @@ export function connectToSonarCloudFrom(context: vscode.ExtensionContext) {
   };
 }
 
+/**
+ * For a binding whose kind of server cannot be inferred: ask which kind of connection to create, then open its form.
+ */
+export function connectUnresolvedBindingFrom(context: vscode.ExtensionContext) {
+  return (item?: { binding?: ExtendedServer.BindingInfo }) => connectToSonarQubeFrom(context)(item);
+}
+
 export function editSonarQubeConnection(context: vscode.ExtensionContext) {
   return async (connection: string | Promise<Connection>) => {
     const connectionId = typeof connection === 'string' ? connection : (await connection).id;
@@ -304,11 +311,16 @@ export function renderServerUrlField(initialState, mode) {
   const region = initialState.conn.region ?? 'EU';
   const euChecked = region === 'EU' ? 'checked' : '';
   const usChecked = region === 'US' ? 'checked' : '';
+  // AU has no radio; the region of an existing connection is kept in a hidden field
+  const initialRegionField = region === 'EU' || region === 'US'
+    ? ''
+    : `<input type="hidden" id="region-initial" value="${escapeHtml(region)}" />`;
   return `<vscode-radio-group orientation=vertical id="region" ${mode === 'update' ? 'disabled' : ''}>
             <label slot="label">Select the SonarQube Cloud region you would like to connect to</label>
             <vscode-radio ${euChecked} value="EU"><b>EU</b> - sonarcloud.io</vscode-radio>
             <vscode-radio ${usChecked} value="US"><b>US</b> - sonarqube.us (invite-only)</vscode-radio>
-          </vscode-radio-group>`;
+          </vscode-radio-group>
+          ${initialRegionField}`;
 }
 
 function renderGenerateTokenButton(connection, serverProductName) {
