@@ -24,4 +24,5 @@ eslint-bridge
 .sonar-code-context/
 .cursor/
 jre/
-.claude/
+.claude/*
+!.claude/skills/

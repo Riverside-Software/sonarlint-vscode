@@ -24,3 +24,6 @@ build-sonarlint/
 .env
 .npm/
 resources/
+.claude/
+AGENTS.md
+CLAUDE.md
